@@ -1,0 +1,1317 @@
+
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/Robojini/Tuturial_UI_Library/main/UI_Template_1"))()
+local Window = Library.CreateLib("Smilley", "RJTheme3")
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local i = 0
+local s = Instance.new("Highlight")
+
+local Tab = Window:NewTab("Main")
+
+-- Подсекция
+local Section = Tab:NewSection("Functions")
+
+
+
+Section:NewTextBox("Speed Set", "TextboxInfo", function(txt2)
+player.Character.Humanoid.WalkSpeed = txt2
+end)
+
+Section:NewButton("Remove Map Barriers", "Can work on other characters (after died - walk speed removing)", function()
+for i, obj in pairs(game.Workspace:GetDescendants()) do
+if obj.Name == "Barriers" or obj.Name == "Invis Barriers" then
+obj:Destroy()
+end
+end
+end)
+
+Section:NewButton("Jump On", "Can work on other characters (after died - walk speed removing)", function()
+player.Character.Humanoid.JumpPower = 40
+end)
+
+
+
+
+Section:NewButton("Esp Computers", "Can work on other characters (after died - walk speed removing)", function()
+    for _, obj in pairs(game.Workspace:GetDescendants()) do
+        if obj.Name == "Map" then
+            local tasks = obj:FindFirstChild("Tasks")
+            if tasks then
+                for _, obj2 in pairs(tasks:GetChildren()) do
+                    if not obj2:FindFirstChild("Highlight") then
+                        local ss = s:Clone()
+                        ss.Name = "Highlight"
+                        ss.FillColor = Color3.fromRGB(0, 0, 255)
+                        ss.OutlineColor = Color3.fromRGB(0, 0, 0)
+                        ss.Parent = obj2
+                        -- Если s — это Highlight, не забудьте:
+                        -- ss.Adornee = obj2  (если obj2 — BasePart)
+                    end
+                end
+            end
+        end
+    end
+end)
+
+Section:NewButton("Esp players", "Can work on other characters (after died - walk speed removing)", function()
+while wait(0.0002) do
+	for _, obj in pairs(game.Players:GetChildren()) do
+		local char = obj.Character
+		if not char then continue end
+		if char:FindFirstChild("RootPart") then
+			if not char:FindFirstChild("Highlight") then
+				local ss = s:Clone()
+				ss.Name = "Highlight"
+				ss.FillColor = Color3.fromRGB(255, 0, 0)
+				ss.OutlineColor = Color3.fromRGB(0, 0, 0)
+				ss.Parent = char
+			end
+		elseif char:FindFirstChild("HumanoidRootPart") then
+			if not char:FindFirstChild("Highlight") then
+				local ss = s:Clone()
+				ss.Name = "Highlight"
+				ss.FillColor = Color3.fromRGB(0, 255, 0)
+				ss.OutlineColor = Color3.fromRGB(0, 0, 0)
+				ss.Parent = char
+			end
+		end
+	end
+end
+end)
+
+
+local Tab = Window:NewTab("Computers")
+
+-- Подсекция
+local Section = Tab:NewSection("Functions")
+
+Section:NewButton("Find First Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[1]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 3, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+    end
+end)
+end)
+
+Section:NewButton("Find Two Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[2]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 3, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+    end
+end)
+end)
+
+Section:NewButton("Find Three Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[3]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 3, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+    end
+end)
+end)
+
+Section:NewButton("Find Four Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[4]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 3, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+    end
+end)
+end)
+
+Section:NewButton("Find Five Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[5]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 3, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+    end
+end)
+end)
+
+Section:NewButton("Find Six Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[6]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 3, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+    end
+end)
+end)
+
+Section:NewButton("Find Seven Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[7]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 3, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+    end
+end)
+end)
+
+Section:NewButton("Find Eight Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[8]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 3, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+    end
+end)
+end)
+
+Section:NewButton("Find Nine Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[9]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 3, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+    end
+end)
+end)
+
+local Tab = Window:NewTab("Escape")
+
+-- Подсекция
+local Section = Tab:NewSection("Functions")
+
+Section:NewButton("First", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Escapes")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[1]
+            targetPart = first.Zone
+            break
+		end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 3, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+    end
+end)
+end)
+
+Section:NewButton("Two", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Escapes")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[2]
+            targetPart = first.Zone
+            break
+		end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 3, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+    end
+end)
+end)
+
+Section:NewButton("Three", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Escapes")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[3]
+            targetPart = first.Zone
+            break
+		end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 3, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+    end
+end)
+end)
+
+local Tab = Window:NewTab("Ball Pit Helper")
+
+-- Подсекция
+local Section = Tab:NewSection("Functions")
+
+Section:NewButton("Ball Pit Help", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local mapFolder
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        mapFolder = obj
+        break
+    end
+end
+if not mapFolder then
+    warn("Map folder not found")
+    return
+end
+local targetPart
+local hooks = mapFolder:FindFirstChild("Hooks")
+if hooks then
+    for _, hook in pairs(hooks:GetChildren()) do
+        if hook:FindFirstChild("Root") and hook.Root:FindFirstChild("EscapeBillboard") then
+            targetPart = hook:FindFirstChild("Meshes/test_Plane.001")
+            if targetPart then
+                break 
+            end
+        end
+    end
+end
+if not targetPart then
+    warn("Target part 'Meshes/test_Plane.001' not found")
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 3, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = math.max(distance / maxSpeed, 0.001)
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos, newPos + hrp.CFrame.LookVector)
+    if alpha >= 1 then
+        connection:Disconnect()
+    end
+end)
+end)
+
+local Tab = Window:NewTab("bOTS Computers")
+
+-- Подсекция
+local Section = Tab:NewSection("Functions")
+
+Section:NewButton("Find First Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[1]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 1, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+        local nearestPrompt = nil
+        local minDist = math.huge
+        for _, prompt in pairs(workspace:GetDescendants()) do
+            if prompt:IsA("ProximityPrompt") and prompt.HoldDuration == 0 and prompt.Enabled then
+                local promptPart = prompt.Parent
+                if not promptPart:IsA("BasePart") then
+                    promptPart = promptPart:FindFirstChildWhichIsA("BasePart")
+                end
+                if promptPart and promptPart:IsA("BasePart") then
+                    local dist = (hrp.Position - promptPart.Position).Magnitude
+                    if dist < minDist then
+                        minDist = dist
+                        nearestPrompt = prompt
+                    end
+                end
+            end
+        end
+        if nearestPrompt then
+            nearestPrompt:InputHoldBegin()
+            nearestPrompt:InputHoldEnd()
+        end
+    end
+end)
+end)
+Section:NewButton("Find Two Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[2]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 1, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+        local nearestPrompt = nil
+        local minDist = math.huge
+        for _, prompt in pairs(workspace:GetDescendants()) do
+            if prompt:IsA("ProximityPrompt") and prompt.HoldDuration == 0 and prompt.Enabled then
+                local promptPart = prompt.Parent
+                if not promptPart:IsA("BasePart") then
+                    promptPart = promptPart:FindFirstChildWhichIsA("BasePart")
+                end
+                if promptPart and promptPart:IsA("BasePart") then
+                    local dist = (hrp.Position - promptPart.Position).Magnitude
+                    if dist < minDist then
+                        minDist = dist
+                        nearestPrompt = prompt
+                    end
+                end
+            end
+        end
+        if nearestPrompt then
+            nearestPrompt:InputHoldBegin()
+            nearestPrompt:InputHoldEnd()
+        end
+    end
+end)
+end)
+Section:NewButton("Find Three Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[3]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 1, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+        local nearestPrompt = nil
+        local minDist = math.huge
+        for _, prompt in pairs(workspace:GetDescendants()) do
+            if prompt:IsA("ProximityPrompt") and prompt.HoldDuration == 0 and prompt.Enabled then
+                local promptPart = prompt.Parent
+                if not promptPart:IsA("BasePart") then
+                    promptPart = promptPart:FindFirstChildWhichIsA("BasePart")
+                end
+                if promptPart and promptPart:IsA("BasePart") then
+                    local dist = (hrp.Position - promptPart.Position).Magnitude
+                    if dist < minDist then
+                        minDist = dist
+                        nearestPrompt = prompt
+                    end
+                end
+            end
+        end
+        if nearestPrompt then
+            nearestPrompt:InputHoldBegin()
+            nearestPrompt:InputHoldEnd()
+        end
+    end
+end)
+end)
+Section:NewButton("Find Four Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[4]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 1, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+        local nearestPrompt = nil
+        local minDist = math.huge
+        for _, prompt in pairs(workspace:GetDescendants()) do
+            if prompt:IsA("ProximityPrompt") and prompt.HoldDuration == 0 and prompt.Enabled then
+                local promptPart = prompt.Parent
+                if not promptPart:IsA("BasePart") then
+                    promptPart = promptPart:FindFirstChildWhichIsA("BasePart")
+                end
+                if promptPart and promptPart:IsA("BasePart") then
+                    local dist = (hrp.Position - promptPart.Position).Magnitude
+                    if dist < minDist then
+                        minDist = dist
+                        nearestPrompt = prompt
+                    end
+                end
+            end
+        end
+        if nearestPrompt then
+            nearestPrompt:InputHoldBegin()
+            nearestPrompt:InputHoldEnd()
+        end
+    end
+end)
+end)
+Section:NewButton("Find Five Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[5]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 1, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+        local nearestPrompt = nil
+        local minDist = math.huge
+        for _, prompt in pairs(workspace:GetDescendants()) do
+            if prompt:IsA("ProximityPrompt") and prompt.HoldDuration == 0 and prompt.Enabled then
+                local promptPart = prompt.Parent
+                if not promptPart:IsA("BasePart") then
+                    promptPart = promptPart:FindFirstChildWhichIsA("BasePart")
+                end
+                if promptPart and promptPart:IsA("BasePart") then
+                    local dist = (hrp.Position - promptPart.Position).Magnitude
+                    if dist < minDist then
+                        minDist = dist
+                        nearestPrompt = prompt
+                    end
+                end
+            end
+        end
+        if nearestPrompt then
+            nearestPrompt:InputHoldBegin()
+            nearestPrompt:InputHoldEnd()
+        end
+    end
+end)
+end)
+Section:NewButton("Find six Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[6]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 1, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+        local nearestPrompt = nil
+        local minDist = math.huge
+        for _, prompt in pairs(workspace:GetDescendants()) do
+            if prompt:IsA("ProximityPrompt") and prompt.HoldDuration == 0 and prompt.Enabled then
+                local promptPart = prompt.Parent
+                if not promptPart:IsA("BasePart") then
+                    promptPart = promptPart:FindFirstChildWhichIsA("BasePart")
+                end
+                if promptPart and promptPart:IsA("BasePart") then
+                    local dist = (hrp.Position - promptPart.Position).Magnitude
+                    if dist < minDist then
+                        minDist = dist
+                        nearestPrompt = prompt
+                    end
+                end
+            end
+        end
+        if nearestPrompt then
+            nearestPrompt:InputHoldBegin()
+            nearestPrompt:InputHoldEnd()
+        end
+    end
+end)
+end)
+Section:NewButton("Find Seven Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[7]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 1, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+        local nearestPrompt = nil
+        local minDist = math.huge
+        for _, prompt in pairs(workspace:GetDescendants()) do
+            if prompt:IsA("ProximityPrompt") and prompt.HoldDuration == 0 and prompt.Enabled then
+                local promptPart = prompt.Parent
+                if not promptPart:IsA("BasePart") then
+                    promptPart = promptPart:FindFirstChildWhichIsA("BasePart")
+                end
+                if promptPart and promptPart:IsA("BasePart") then
+                    local dist = (hrp.Position - promptPart.Position).Magnitude
+                    if dist < minDist then
+                        minDist = dist
+                        nearestPrompt = prompt
+                    end
+                end
+            end
+        end
+        if nearestPrompt then
+            nearestPrompt:InputHoldBegin()
+            nearestPrompt:InputHoldEnd()
+        end
+    end
+end)
+end)
+Section:NewButton("Find Eight Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[8]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 1, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+        local nearestPrompt = nil
+        local minDist = math.huge
+        for _, prompt in pairs(workspace:GetDescendants()) do
+            if prompt:IsA("ProximityPrompt") and prompt.HoldDuration == 0 and prompt.Enabled then
+                local promptPart = prompt.Parent
+                if not promptPart:IsA("BasePart") then
+                    promptPart = promptPart:FindFirstChildWhichIsA("BasePart")
+                end
+                if promptPart and promptPart:IsA("BasePart") then
+                    local dist = (hrp.Position - promptPart.Position).Magnitude
+                    if dist < minDist then
+                        minDist = dist
+                        nearestPrompt = prompt
+                    end
+                end
+            end
+        end
+        if nearestPrompt then
+            nearestPrompt:InputHoldBegin()
+            nearestPrompt:InputHoldEnd()
+        end
+    end
+end)
+end)
+Section:NewButton("Find Nine Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[9]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 1, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+        local nearestPrompt = nil
+        local minDist = math.huge
+        for _, prompt in pairs(workspace:GetDescendants()) do
+            if prompt:IsA("ProximityPrompt") and prompt.HoldDuration == 0 and prompt.Enabled then
+                local promptPart = prompt.Parent
+                if not promptPart:IsA("BasePart") then
+                    promptPart = promptPart:FindFirstChildWhichIsA("BasePart")
+                end
+                if promptPart and promptPart:IsA("BasePart") then
+                    local dist = (hrp.Position - promptPart.Position).Magnitude
+                    if dist < minDist then
+                        minDist = dist
+                        nearestPrompt = prompt
+                    end
+                end
+            end
+        end
+        if nearestPrompt then
+            nearestPrompt:InputHoldBegin()
+            nearestPrompt:InputHoldEnd()
+        end
+    end
+end)
+end)
+Section:NewButton("Find Ten Computer", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[10]
+            targetPart = first:FindFirstChild("Meshes/t_Cube.009")
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 1, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+        local nearestPrompt = nil
+        local minDist = math.huge
+        for _, prompt in pairs(workspace:GetDescendants()) do
+            if prompt:IsA("ProximityPrompt") and prompt.HoldDuration == 0 and prompt.Enabled then
+                local promptPart = prompt.Parent
+                if not promptPart:IsA("BasePart") then
+                    promptPart = promptPart:FindFirstChildWhichIsA("BasePart")
+                end
+                if promptPart and promptPart:IsA("BasePart") then
+                    local dist = (hrp.Position - promptPart.Position).Magnitude
+                    if dist < minDist then
+                        minDist = dist
+                        nearestPrompt = prompt
+                    end
+                end
+            end
+        end
+        if nearestPrompt then
+            nearestPrompt:InputHoldBegin()
+            nearestPrompt:InputHoldEnd()
+        end
+    end
+end)
+end)
+
+local Tab = Window:NewTab("bOTS Hlper")
+
+-- Подсекция
+local Section = Tab:NewSection("Functions")
+
+Section:NewButton("Heal Me", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Tasks")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[1]
+            targetPart = game.Workspace:FindFirstChild("NECR0PTOSIS").Torso
+            break
+        end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 0, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+        local nearestPrompt = nil
+        local minDist = math.huge
+        for _, prompt in pairs(workspace:GetDescendants()) do
+            if prompt:IsA("ProximityPrompt") and prompt.HoldDuration == 0 and prompt.Enabled then
+                local promptPart = prompt.Parent
+                if not promptPart:IsA("BasePart") then
+                    promptPart = promptPart:FindFirstChildWhichIsA("BasePart")
+                end
+                if promptPart and promptPart:IsA("BasePart") then
+                    local dist = (hrp.Position - promptPart.Position).Magnitude
+                    if dist < minDist then
+                        minDist = dist
+                        nearestPrompt = prompt
+                    end
+                end
+            end
+        end
+        if nearestPrompt then
+            nearestPrompt:InputHoldBegin()
+            nearestPrompt:InputHoldEnd()
+        end
+    end
+end)
+end)
+
+
+Section:NewButton("Summon Bot", "Can work on other characters (after died - walk speed removing)", function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local targetPart
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj.Name == "Map" and obj:IsA("Folder") then
+        local tasks = obj:FindFirstChild("Escapes")
+        if tasks and #tasks:GetChildren() > 0 then
+            local first = tasks:GetChildren()[3]
+            targetPart = game.Workspace:FindFirstChild("NECR0PTOSIS").Torso
+            break
+		end
+    end
+end
+if not targetPart then
+    return
+end
+local targetPos = targetPart.Position + Vector3.new(0, 3, 0)
+local startPos = hrp.Position
+local distance = (targetPos - startPos).Magnitude
+local maxSpeed = 50
+local flightTime = distance / maxSpeed
+if flightTime == 0 then flightTime = 0.001 end
+local startTime = os.clock()
+local connection
+connection = RunService.RenderStepped:Connect(function()
+    local elapsed = os.clock() - startTime
+    local alpha = math.clamp(elapsed / flightTime, 0, 1)
+    local newPos = startPos:Lerp(targetPos, alpha)
+    hrp.CFrame = CFrame.new(newPos) * hrp.CFrame.Rotation
+    if alpha >= 1 then
+        connection:Disconnect()
+    end
+end)
+end)
+game.Workspace.Map.Name = "Map2"
